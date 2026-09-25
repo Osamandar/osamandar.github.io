@@ -1,11 +1,22 @@
 <!DOCTYPE html>
+<!--
+  ✏️ КАК РЕДАКТИРОВАТЬ ТЕКСТЫ
+  Все места с текстом отмечены комментариями «✏️». Найди их через Ctrl+F → ✏️
+  Меняй только текст между тегами: <h2>ВОТ ЭТО</h2>. Сами теги (<p>, <div class="...">) не трогай.
+  Чтобы добавить пункт (навык, карточку, контакт) — скопируй соседний блок целиком и поменяй в нём текст.
+  Жирный текст: <strong>слово</strong>. Кавычки « » и тире — можно писать как есть.
+-->
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- ==== ЗАМЕНИ этот адрес на реальный после публикации (напр. https://osamandar.github.io) ==== -->
 <link rel="canonical" href="https://osamandar.github.io">
+
+<!-- ✏️ ТЕКСТ ДЛЯ GOOGLE И ПРЕВЬЮ ССЫЛОК
+     Если меняешь должность или стек — поправь её во ВСЕХ строках ниже до <style>:
+     title, description, keywords, og:*, twitter:* и jobTitle / knowsAbout в блоке JSON.
+     description лучше держать до ~160 символов — длиннее Google обрежет. -->
 
 <!-- Primary SEO -->
 <title>Samandar Otajonov — Software Engineer</title>
@@ -58,7 +69,7 @@
     --panel-2:#1c2230;
     --line:#2b3444;
     --text:#e6edf3;
-    --muted:#8b98a9;
+    --muted:#b9c4d2;       /* вторичный текст — светлее, чтобы читался поверх галактики */
     --accent:#4dd0a7;      /* mint / signal green */
     --accent-2:#5aa0ff;    /* cloud blue */
     --amber:#e3b341;
@@ -78,17 +89,6 @@
 
   .wrap{max-width:960px;margin:0 auto;padding:0 24px}
   .mono{font-family:'JetBrains Mono',monospace}
-
-  /* ---------- ambient grid ---------- */
-  .bggrid{
-    position:fixed;inset:0;z-index:0;pointer-events:none;
-    background-image:
-      linear-gradient(var(--line) 1px,transparent 1px),
-      linear-gradient(90deg,var(--line) 1px,transparent 1px);
-    background-size:44px 44px;
-    opacity:.15;
-    mask-image:radial-gradient(circle at 50% 0%,#000 0%,transparent 70%);
-  }
 
   /* ---------- header / hero ---------- */
   header{position:relative;z-index:1;padding:96px 0 72px}
@@ -228,10 +228,12 @@
     .reveal{opacity:1;transform:none}
   }
 </style>
+<link rel="stylesheet" href="glass.css">
 </head>
 <body>
-<div class="bggrid"></div>
 
+<!-- ✏️ ШАПКА: статус, имя, короткое описание, кнопки.
+     Бегущая строка под именем (Software Engineer → C++ · Python…) задаётся внизу файла, в roles=[...] -->
 <header>
   <div class="wrap">
     <div class="status"><span class="dot"></span> Открыт к работе · релокация возможна</div>
@@ -246,6 +248,7 @@
   </div>
 </header>
 
+<!-- ✏️ 01 · КТО Я — каждый абзац в своём <p>...</p>. Новый абзац = ещё один <p>...</p> -->
 <section class="about reveal">
   <div class="wrap">
     <div class="eyebrow mono"><b>01</b> / кто я</div>
@@ -266,6 +269,9 @@
       </div>
       <div class="term-body">
         <div class="cmd">list --skills --confirmed</div>
+        <!-- ✏️ 02 · НАВЫКИ: одна строка = один навык.
+             Первый span — название, второй — серая подпись справа.
+             Добавить навык: скопируй строку <div class="chip">...</div> и поменяй текст. -->
         <div class="skillgrid">
           <div class="chip"><span class="k">C++</span><span class="v">core</span></div>
           <div class="chip"><span class="k">Python</span><span class="v">core</span></div>
@@ -283,6 +289,8 @@
   <div class="wrap">
     <div class="eyebrow mono"><b>03</b> / направление</div>
     <h2>Что мне интересно в разработке</h2>
+    <!-- ✏️ 03 · КАРТОЧКИ: один блок <div class="card">...</div> = одна карточка
+         (// подпись, заголовок h3, текст p). Сетка сама подстроится под количество. -->
     <div class="cards">
       <div class="card">
         <div class="num mono">// c++</div>
@@ -307,6 +315,7 @@
   <div class="wrap">
     <div class="eyebrow mono"><b>04</b> / подход</div>
     <h2>Как я пишу код</h2>
+    <!-- ✏️ 04 · ПОДХОД: один <li>...</li> = один пункт на линии (заголовок h4 + текст p) -->
     <ul class="track" style="margin-top:24px">
       <li>
         <h4>Читаемость</h4>
@@ -328,6 +337,7 @@
   <div class="wrap">
     <div class="eyebrow mono"><b>05</b> / цель</div>
     <h2>Куда двигаюсь</h2>
+    <!-- ✏️ 05 · ЦЕЛЬ -->
     <div class="card" style="margin-top:24px;max-width:680px">
       <div class="num mono">// target: big_tech</div>
       <h3>Big Tech</h3>
@@ -340,6 +350,8 @@
   <div class="wrap">
     <div class="eyebrow mono"><b>06</b> / контакты</div>
     <h2>Свяжитесь со мной</h2>
+    <!-- ✏️ 06 · КОНТАКТЫ: href="..." — куда ведёт ссылка, span class="val" — что видно на сайте.
+         Меняя ссылку, поменяй её и в шапке (кнопки), и в блоке JSON «sameAs» наверху файла. -->
     <div class="contact-grid">
       <a class="clink" href="mailto:osamandar6@gmail.com">
         <span class="lbl mono">email</span><span class="val">osamandar6@gmail.com</span>
@@ -357,6 +369,7 @@
   </div>
 </section>
 
+<!-- ✏️ ПОДВАЛ -->
 <footer>
   <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%">
     <span>© 2026 Samandar Otajonov</span>
@@ -372,6 +385,7 @@
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
   // role typing loop
+  // ✏️ БЕГУЩАЯ СТРОКА под именем: фразы в кавычках через запятую, печатаются по очереди
   const roles=['Software Engineer','C++ · Python · PostgreSQL','Решаю задачи кодом'];
   const el=document.getElementById('typerole');
   const caret='<span class="caret"></span>';
@@ -390,5 +404,7 @@
   }
   if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(tick,900);}
 </script>
+<script src="background.js"></script>
+<script src="glass.js"></script>
 </body>
 </html>
