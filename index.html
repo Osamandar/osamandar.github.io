@@ -12,6 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <link rel="canonical" href="https://osamandar.github.io">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 
 <!-- ✏️ ТЕКСТ ДЛЯ GOOGLE И ПРЕВЬЮ ССЫЛОК
      Если меняешь должность или стек — поправь её во ВСЕХ строках ниже до <style>:
@@ -214,6 +215,20 @@
     margin-top:40px;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:13px;
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
+  /* ---------- переключатель языка ---------- */
+  .lang{
+    position:fixed;top:18px;right:18px;z-index:20;display:flex;padding:3px;gap:2px;
+    border:1px solid var(--line);border-radius:100px;
+    background:rgba(13,17,23,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  }
+  .lang button{
+    font:500 12px 'JetBrains Mono',monospace;color:var(--muted);background:none;border:0;
+    padding:6px 11px;border-radius:100px;cursor:pointer;transition:.18s;
+  }
+  .lang button:hover{color:var(--text)}
+  .lang button[aria-pressed="true"]{background:var(--accent);color:#06231a}
+  .lang button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+
   /* reveal */
   .reveal{opacity:0;transform:translateY(18px);transition:.6s ease}
   .reveal.in{opacity:1;transform:none}
@@ -234,14 +249,20 @@
 
 <!-- ✏️ ШАПКА: статус, имя, короткое описание, кнопки.
      Бегущая строка под именем (Software Engineer → C++ · Python…) задаётся внизу файла, в roles=[...] -->
+<!-- Переключатель языка RU / EN. Английский текст лежит в атрибуте data-en у каждого элемента:
+     меняешь русский текст — поправь и data-en="..." рядом. -->
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button>
+</div>
+
 <header>
   <div class="wrap">
-    <div class="status"><span class="dot"></span> Открыт к работе · релокация возможна</div>
+    <div class="status"><span class="dot"></span> <span data-en="Open to work · open to relocation">Открыт к работе · релокация возможна</span></div>
     <h1>Samandar<br><span class="grad">Otajonov</span></h1>
     <div class="role mono" id="typerole">Software Engineer<span class="caret"></span></div>
-    <p class="lede">Software Engineer. Основные языки: C++ и Python, базы данных на PostgreSQL. Люблю решать сложные задачи и превращать их в понятный, надёжный код.</p>
+    <p class="lede" data-en="Software Engineer. Main languages: C++ and Python, databases with PostgreSQL. I enjoy solving hard problems and turning them into clear, reliable code.">Software Engineer. Основные языки: C++ и Python, базы данных на PostgreSQL. Люблю решать сложные задачи и превращать их в понятный, надёжный код.</p>
     <div class="cta">
-      <a class="btn primary" href="mailto:osamandar6@gmail.com">→ Связаться</a>
+      <a class="btn primary" href="mailto:osamandar6@gmail.com" data-en="→ Contact me">→ Связаться</a>
       <a class="btn" href="https://github.com/osamandar" target="_blank" rel="noopener">GitHub</a>
       <a class="btn" href="https://www.linkedin.com/in/samandar-otajonov-swe" target="_blank" rel="noopener">LinkedIn</a>
     </div>
@@ -251,17 +272,17 @@
 <!-- ✏️ 01 · КТО Я — каждый абзац в своём <p>...</p>. Новый абзац = ещё один <p>...</p> -->
 <section class="about reveal">
   <div class="wrap">
-    <div class="eyebrow mono"><b>01</b> / кто я</div>
+    <div class="eyebrow mono"><b>01</b> / <span data-en="about">кто я</span></div>
     <h2>Software Engineer</h2>
-    <p>Студент <strong>МТУСИ</strong>. Занимаюсь разработкой программного обеспечения: от понимания задачи и выбора подхода до работающего решения. Подхожу к делу серьёзно и изучаю инструменты вглубь, а не по верхам.</p>
-    <p>Основные языки: <strong>C++</strong> и <strong>Python</strong>. Работаю с базами данных на <strong>PostgreSQL</strong>, в <strong>Linux</strong>, пишу скрипты на <strong>Bash</strong>, понимаю, как устроены сети. C++ даёт мне понимание того, как код работает на низком уровне, а Python позволяет быстро проверять идеи. Быстро учусь, довожу начатое до конца и не боюсь разбираться в незнакомом.</p>
+    <p data-en="Student at <strong>MTUCI</strong> (Moscow Technical University of Communications and Informatics). I build software end to end: from understanding the problem and choosing an approach to a working solution. I take the work seriously and learn my tools in depth, not just on the surface.">Студент <strong>МТУСИ</strong>. Занимаюсь разработкой программного обеспечения: от понимания задачи и выбора подхода до работающего решения. Подхожу к делу серьёзно и изучаю инструменты вглубь, а не по верхам.</p>
+    <p data-en="Main languages: <strong>C++</strong> and <strong>Python</strong>. I work with <strong>PostgreSQL</strong> databases, on <strong>Linux</strong>, write <strong>Bash</strong> scripts and understand how networks work. C++ shows me how code runs at a low level, while Python lets me test ideas quickly. I learn fast, finish what I start and am not afraid of the unfamiliar.">Основные языки: <strong>C++</strong> и <strong>Python</strong>. Работаю с базами данных на <strong>PostgreSQL</strong>, в <strong>Linux</strong>, пишу скрипты на <strong>Bash</strong>, понимаю, как устроены сети. C++ даёт мне понимание того, как код работает на низком уровне, а Python позволяет быстро проверять идеи. Быстро учусь, довожу начатое до конца и не боюсь разбираться в незнакомом.</p>
   </div>
 </section>
 
 <section class="reveal">
   <div class="wrap">
-    <div class="eyebrow mono"><b>02</b> / стек</div>
-    <h2>Инструменты, которыми владею</h2>
+    <div class="eyebrow mono"><b>02</b> / <span data-en="stack">стек</span></div>
+    <h2 data-en="Tools I work with">Инструменты, которыми владею</h2>
     <div class="term" style="margin-top:24px">
       <div class="term-bar">
         <span class="b1"></span><span class="b2"></span><span class="b3"></span>
@@ -278,7 +299,7 @@
           <div class="chip"><span class="k">PostgreSQL</span><span class="v">database</span></div>
           <div class="chip"><span class="k">Linux</span><span class="v">os</span></div>
           <div class="chip"><span class="k">Bash</span><span class="v">scripting</span></div>
-          <div class="chip"><span class="k">Сети</span><span class="v">networking</span></div>
+          <div class="chip"><span class="k" data-en="Networks">Сети</span><span class="v">networking</span></div>
         </div>
       </div>
     </div>
@@ -287,25 +308,25 @@
 
 <section class="reveal">
   <div class="wrap">
-    <div class="eyebrow mono"><b>03</b> / направление</div>
-    <h2>Что мне интересно в разработке</h2>
+    <div class="eyebrow mono"><b>03</b> / <span data-en="focus">направление</span></div>
+    <h2 data-en="What interests me in engineering">Что мне интересно в разработке</h2>
     <!-- ✏️ 03 · КАРТОЧКИ: один блок <div class="card">...</div> = одна карточка
          (// подпись, заголовок h3, текст p). Сетка сама подстроится под количество. -->
     <div class="cards">
       <div class="card">
         <div class="num mono">// c++</div>
         <h3>C++</h3>
-        <p>Производительный код, ООП и понимание того, как программа работает с памятью.</p>
+        <p data-en="High-performance code, OOP and understanding how a program works with memory.">Производительный код, ООП и понимание того, как программа работает с памятью.</p>
       </div>
       <div class="card">
         <div class="num mono">// python</div>
         <h3>Python</h3>
-        <p>Быстрая разработка, прототипы и инструменты, которые решают задачу здесь и сейчас.</p>
+        <p data-en="Rapid development, prototypes and tools that solve the problem here and now.">Быстрая разработка, прототипы и инструменты, которые решают задачу здесь и сейчас.</p>
       </div>
       <div class="card">
         <div class="num mono">// algorithms</div>
-        <h3>Алгоритмы и структуры данных</h3>
-        <p>Выбираю решение, которое не просто работает, а работает эффективно.</p>
+        <h3 data-en="Algorithms and data structures">Алгоритмы и структуры данных</h3>
+        <p data-en="I choose a solution that does not just work, but works efficiently.">Выбираю решение, которое не просто работает, а работает эффективно.</p>
       </div>
     </div>
   </div>
@@ -313,21 +334,21 @@
 
 <section class="reveal">
   <div class="wrap">
-    <div class="eyebrow mono"><b>04</b> / подход</div>
-    <h2>Как я пишу код</h2>
+    <div class="eyebrow mono"><b>04</b> / <span data-en="approach">подход</span></div>
+    <h2 data-en="How I write code">Как я пишу код</h2>
     <!-- ✏️ 04 · ПОДХОД: один <li>...</li> = один пункт на линии (заголовок h4 + текст p) -->
     <ul class="track" style="margin-top:24px">
       <li>
-        <h4>Читаемость</h4>
-        <p>Код читают чаще, чем пишут, поэтому пишу его понятным для других.</p>
+        <h4 data-en="Readability">Читаемость</h4>
+        <p data-en="Code is read more often than it is written, so I make it clear for others.">Код читают чаще, чем пишут, поэтому пишу его понятным для других.</p>
       </li>
       <li>
-        <h4>Эффективность</h4>
-        <p>Думаю о сложности алгоритмов и ресурсах, а не только о том, чтобы код запустился.</p>
+        <h4 data-en="Efficiency">Эффективность</h4>
+        <p data-en="I think about algorithmic complexity and resources, not just about getting the code to run.">Думаю о сложности алгоритмов и ресурсах, а не только о том, чтобы код запустился.</p>
       </li>
       <li>
-        <h4>Надёжность</h4>
-        <p>Проверяю крайние случаи и довожу решение до конца.</p>
+        <h4 data-en="Reliability">Надёжность</h4>
+        <p data-en="I check edge cases and see every solution through to the end.">Проверяю крайние случаи и довожу решение до конца.</p>
       </li>
     </ul>
   </div>
@@ -335,21 +356,21 @@
 
 <section class="reveal">
   <div class="wrap">
-    <div class="eyebrow mono"><b>05</b> / цель</div>
-    <h2>Куда двигаюсь</h2>
+    <div class="eyebrow mono"><b>05</b> / <span data-en="goal">цель</span></div>
+    <h2 data-en="Where I am heading">Куда двигаюсь</h2>
     <!-- ✏️ 05 · ЦЕЛЬ -->
     <div class="card" style="margin-top:24px;max-width:680px">
       <div class="num mono">// target: big_tech</div>
       <h3>Big Tech</h3>
-      <p>Моя цель — работать в Big Tech-компании: над продуктами, которыми пользуются миллионы людей, в сильной инженерной команде, где планка по качеству кода и решений очень высокая.</p>
+      <p data-en="My goal is to work at a Big Tech company: on products used by millions of people, in a strong engineering team with a very high bar for code quality and decisions.">Моя цель — работать в Big Tech-компании: над продуктами, которыми пользуются миллионы людей, в сильной инженерной команде, где планка по качеству кода и решений очень высокая.</p>
     </div>
   </div>
 </section>
 
 <section class="reveal">
   <div class="wrap">
-    <div class="eyebrow mono"><b>06</b> / контакты</div>
-    <h2>Свяжитесь со мной</h2>
+    <div class="eyebrow mono"><b>06</b> / <span data-en="contacts">контакты</span></div>
+    <h2 data-en="Get in touch">Свяжитесь со мной</h2>
     <!-- ✏️ 06 · КОНТАКТЫ: href="..." — куда ведёт ссылка, span class="val" — что видно на сайте.
          Меняя ссылку, поменяй её и в шапке (кнопки), и в блоке JSON «sameAs» наверху файла. -->
     <div class="contact-grid">
@@ -385,13 +406,17 @@
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
   // role typing loop
-  // ✏️ БЕГУЩАЯ СТРОКА под именем: фразы в кавычках через запятую, печатаются по очереди
-  const roles=['Software Engineer','C++ · Python · PostgreSQL','Решаю задачи кодом'];
+  // ✏️ БЕГУЩАЯ СТРОКА под именем: фразы в кавычках через запятую, печатаются по очереди (ru — русские, en — английские)
+  const ROLES={
+    ru:['Software Engineer','C++ · Python · PostgreSQL','Решаю задачи кодом'],
+    en:['Software Engineer','C++ · Python · PostgreSQL','Solving problems with code']
+  };
+  let roles=ROLES.ru;
   const el=document.getElementById('typerole');
   const caret='<span class="caret"></span>';
   let ri=0,ci=0,del=false;
   function tick(){
-    const full=roles[ri];
+    const full=roles[ri%roles.length];
     if(!del){
       ci++;
       if(ci>full.length){del=true;setTimeout(tick,1400);return;}
@@ -403,6 +428,22 @@
     setTimeout(tick,del?40:75);
   }
   if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(tick,900);}
+
+  // язык: ?lang=en в адресе → сохранённый выбор → язык браузера
+  const nodes=[...document.querySelectorAll('[data-en]')];
+  nodes.forEach(n=>n.dataset.ru=n.innerHTML);
+  function setLang(lang){
+    nodes.forEach(n=>{n.innerHTML=lang==='en'?n.dataset.en:n.dataset.ru});
+    document.documentElement.lang=lang;
+    roles=ROLES[lang];
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+    try{localStorage.setItem('lang',lang)}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+  const qp=new URLSearchParams(location.search).get('lang');
+  let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  const auto=/^(ru|uk|be|kk|uz)/i.test(navigator.language||'')?'ru':'en';
+  setLang(['ru','en'].includes(qp)?qp:(saved||auto));
 </script>
 <script src="background.js"></script>
 <script src="glass.js"></script>
