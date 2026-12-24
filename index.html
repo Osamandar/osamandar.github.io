@@ -1,17 +1,7 @@
 <!DOCTYPE html>
-<!--
-  ✏️ КАК РЕДАКТИРОВАТЬ ТЕКСТЫ
-  Все места с текстом отмечены комментариями «✏️». Найди их через Ctrl+F → ✏️
-  Меняй только текст между тегами: <h2>ВОТ ЭТО</h2>. Сами теги (<p>, <div class="...">) не трогай.
-  Чтобы добавить пункт (навык, карточку, контакт) — скопируй соседний блок целиком и поменяй в нём текст.
-  Жирный текст: <strong>слово</strong>. Кавычки « » и тире — можно писать как есть.
--->
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<!-- Защита (CSP): браузер выполняет скрипты только из файлов этого сайта.
-     Встроенный <script>код</script> и onclick="..." работать не будут — пиши код в main.js.
-     Подключаешь внешний сервис (шрифт, счётчик, картинку) — добавь его адрес сюда. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,12 +9,6 @@
 <link rel="canonical" href="https://osamandar.github.io">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-<!-- ✏️ ТЕКСТ ДЛЯ GOOGLE И ПРЕВЬЮ ССЫЛОК
-     Если меняешь должность или стек — поправь её во ВСЕХ строках ниже до <style>:
-     title, description, keywords, og:*, twitter:* и jobTitle / knowsAbout в блоке JSON.
-     description лучше держать до ~160 символов — длиннее Google обрежет. -->
-
-<!-- Primary SEO -->
 <title>Samandar Otajonov — Software Engineer</title>
 <meta name="description" content="Samandar Otajonov (Самандар Отажонов) — Software Engineer. C++, Python, PostgreSQL, Linux. Открыт к предложениям о работе.">
 <meta name="author" content="Samandar Otajonov">
@@ -32,7 +16,6 @@
 <meta name="robots" content="index, follow">
 <meta name="language" content="Russian">
 
-<!-- Open Graph (превью в LinkedIn, Telegram, WhatsApp) -->
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Samandar Otajonov — Software Engineer">
 <meta property="og:description" content="Software Engineer. C++, Python, PostgreSQL, Linux. Открыт к предложениям о работе.">
@@ -41,12 +24,10 @@
 <meta property="profile:first_name" content="Samandar">
 <meta property="profile:last_name" content="Otajonov">
 
-<!-- Twitter/X card -->
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Samandar Otajonov — Software Engineer">
 <meta name="twitter:description" content="Software Engineer. C++, Python, PostgreSQL, Linux.">
 
-<!-- Structured data: Person (помогает Google понять, что это персональная страница) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,9 +56,9 @@
     --panel-2:#1c2230;
     --line:#2b3444;
     --text:#e6edf3;
-    --muted:#b9c4d2;       /* вторичный текст — светлее, чтобы читался поверх галактики */
-    --accent:#4dd0a7;      /* mint / signal green */
-    --accent-2:#5aa0ff;    /* cloud blue */
+    --muted:#b9c4d2;
+    --accent:#4dd0a7;
+    --accent-2:#5aa0ff;
     --amber:#e3b341;
   }
 
@@ -96,7 +77,6 @@
   .wrap{max-width:960px;margin:0 auto;padding:0 24px}
   .mono{font-family:'JetBrains Mono',monospace}
 
-  /* ---------- header / hero ---------- */
   header{position:relative;z-index:1;padding:96px 0 72px}
   .status{
     display:inline-flex;align-items:center;gap:8px;
@@ -143,7 +123,6 @@
   .btn.primary{background:var(--accent);color:#06231a;border-color:var(--accent);font-weight:500}
   .btn.primary:hover{background:#5ee0b6;color:#06231a}
 
-  /* ---------- section frame ---------- */
   section{position:relative;z-index:1;padding:56px 0}
   .eyebrow{
     font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted);
@@ -153,11 +132,9 @@
   .eyebrow b{color:var(--accent);font-weight:500}
   h2{font-size:clamp(24px,4vw,32px);font-weight:600;letter-spacing:-.01em;margin-bottom:8px}
 
-  /* ---------- about ---------- */
   .about p{color:var(--muted);max-width:680px;margin-top:14px}
   .about strong{color:var(--text);font-weight:500}
 
-  /* ---------- skills terminal ---------- */
   .term{
     border:1px solid var(--line);border-radius:12px;overflow:hidden;
     background:var(--panel);box-shadow:0 20px 60px -30px rgba(0,0,0,.8);
@@ -183,7 +160,6 @@
   .chip .k{color:var(--text)}
   .chip .v{color:var(--muted);font-size:12px}
 
-  /* ---------- focus cards ---------- */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:8px}
   .card{
     border:1px solid var(--line);border-radius:12px;padding:22px;
@@ -194,7 +170,6 @@
   .card h3{font-size:17px;font-weight:600;margin-bottom:8px}
   .card p{color:var(--muted);font-size:14px}
 
-  /* ---------- learning list ---------- */
   .track{border-left:1px solid var(--line);margin-left:6px}
   .track li{list-style:none;position:relative;padding:0 0 22px 26px}
   .track li::before{
@@ -205,7 +180,6 @@
   .track h4{font-size:15px;font-weight:600;font-family:'JetBrains Mono',monospace}
   .track p{color:var(--muted);font-size:14px;margin-top:2px}
 
-  /* ---------- contact ---------- */
   .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:8px}
   .clink{
     border:1px solid var(--line);border-radius:10px;padding:16px 18px;
@@ -220,7 +194,6 @@
     margin-top:40px;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:13px;
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-  /* ---------- переключатель языка ---------- */
   .lang{
     position:fixed;top:18px;right:18px;z-index:20;display:flex;padding:3px;gap:2px;
     border:1px solid var(--line);border-radius:100px;
@@ -234,7 +207,6 @@
   .lang button[aria-pressed="true"]{background:var(--accent);color:#06231a}
   .lang button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
 
-  /* reveal */
   .reveal{opacity:0;transform:translateY(18px);transition:.6s ease}
   .reveal.in{opacity:1;transform:none}
 
@@ -252,10 +224,6 @@
 </head>
 <body>
 
-<!-- ✏️ ШАПКА: статус, имя, короткое описание, кнопки.
-     Бегущая строка под именем (Software Engineer → C++ · Python…) задаётся в файле main.js, в ROLES={...} -->
-<!-- Переключатель языка RU / EN. Английский текст лежит в атрибуте data-en у каждого элемента:
-     меняешь русский текст — поправь и data-en="..." рядом. -->
 <div class="lang" role="group" aria-label="Language">
   <button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button>
 </div>
@@ -274,7 +242,6 @@
   </div>
 </header>
 
-<!-- ✏️ 01 · КТО Я — каждый абзац в своём <p>...</p>. Новый абзац = ещё один <p>...</p> -->
 <section class="about reveal">
   <div class="wrap">
     <div class="eyebrow mono"><b>01</b> / <span data-en="about">кто я</span></div>
@@ -295,9 +262,6 @@
       </div>
       <div class="term-body">
         <div class="cmd">list --skills --confirmed</div>
-        <!-- ✏️ 02 · НАВЫКИ: одна строка = один навык.
-             Первый span — название, второй — серая подпись справа.
-             Добавить навык: скопируй строку <div class="chip">...</div> и поменяй текст. -->
         <div class="skillgrid">
           <div class="chip"><span class="k">C++</span><span class="v">core</span></div>
           <div class="chip"><span class="k">Python</span><span class="v">core</span></div>
@@ -315,8 +279,6 @@
   <div class="wrap">
     <div class="eyebrow mono"><b>03</b> / <span data-en="focus">направление</span></div>
     <h2 data-en="What interests me in engineering">Что мне интересно в разработке</h2>
-    <!-- ✏️ 03 · КАРТОЧКИ: один блок <div class="card">...</div> = одна карточка
-         (// подпись, заголовок h3, текст p). Сетка сама подстроится под количество. -->
     <div class="cards">
       <div class="card">
         <div class="num mono">// c++</div>
@@ -341,7 +303,6 @@
   <div class="wrap">
     <div class="eyebrow mono"><b>04</b> / <span data-en="approach">подход</span></div>
     <h2 data-en="How I write code">Как я пишу код</h2>
-    <!-- ✏️ 04 · ПОДХОД: один <li>...</li> = один пункт на линии (заголовок h4 + текст p) -->
     <ul class="track" style="margin-top:24px">
       <li>
         <h4 data-en="Readability">Читаемость</h4>
@@ -363,7 +324,6 @@
   <div class="wrap">
     <div class="eyebrow mono"><b>05</b> / <span data-en="goal">цель</span></div>
     <h2 data-en="Where I am heading">Куда двигаюсь</h2>
-    <!-- ✏️ 05 · ЦЕЛЬ -->
     <div class="card" style="margin-top:24px;max-width:680px">
       <div class="num mono">// target: big_tech</div>
       <h3>Big Tech</h3>
@@ -376,8 +336,6 @@
   <div class="wrap">
     <div class="eyebrow mono"><b>06</b> / <span data-en="contacts">контакты</span></div>
     <h2 data-en="Get in touch">Свяжитесь со мной</h2>
-    <!-- ✏️ 06 · КОНТАКТЫ: href="..." — куда ведёт ссылка, span class="val" — что видно на сайте.
-         Меняя ссылку, поменяй её и в шапке (кнопки), и в блоке JSON «sameAs» наверху файла. -->
     <div class="contact-grid">
       <a class="clink" href="mailto:osamandar6@gmail.com">
         <span class="lbl mono">email</span><span class="val">osamandar6@gmail.com</span>
@@ -395,7 +353,6 @@
   </div>
 </section>
 
-<!-- ✏️ ПОДВАЛ -->
 <footer>
   <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%">
     <span>© 2026 Samandar Otajonov</span>

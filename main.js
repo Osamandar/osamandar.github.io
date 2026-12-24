@@ -1,11 +1,8 @@
-// scroll reveal
 const io=new IntersectionObserver((es)=>{
   es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-// role typing loop
-// ✏️ БЕГУЩАЯ СТРОКА под именем: фразы в кавычках через запятую, печатаются по очереди (ru — русские, en — английские)
 const ROLES={
   ru:['Software Engineer','C++ · Python · PostgreSQL','Решаю задачи кодом'],
   en:['Software Engineer','C++ · Python · PostgreSQL','Solving problems with code']
@@ -28,7 +25,6 @@ function tick(){
 }
 if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(tick,900);}
 
-// язык: ?lang=en в адресе → сохранённый выбор → язык браузера
 const nodes=[...document.querySelectorAll('[data-en]')];
 nodes.forEach(n=>n.dataset.ru=n.innerHTML);
 function setLang(lang){

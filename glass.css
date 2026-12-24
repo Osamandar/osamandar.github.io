@@ -1,9 +1,3 @@
-/* =====================================================================
-   «Жидкое стекло» в стиле Apple Liquid Glass.
-   Полупрозрачные панели размывают космос позади себя,
-   по краю идёт блик, а под курсором появляется мягкий отсвет.
-   Подключение (после основного <style>): <link rel="stylesheet" href="glass.css">
-   ===================================================================== */
 
 :root{
   --glass-bg:rgba(255,255,255,.055);
@@ -15,7 +9,6 @@
 .status,.btn,.term,.chip,.card,.clink{
   position:relative;
   isolation:isolate;
-  /* светлый блик стекла поверх тёмной подложки — яркие звёзды за панелью не спорят с текстом */
   background:
     linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),
     rgba(13,17,23,.45);
@@ -23,13 +16,12 @@
   -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(170%);
   backdrop-filter:blur(var(--glass-blur)) saturate(170%);
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.22),     /* блик сверху */
-    inset 0 -1px 0 rgba(255,255,255,.04),    /* отражение снизу */
-    inset 0 0 24px rgba(255,255,255,.035),   /* объём внутри */
-    0 12px 40px -14px rgba(0,0,0,.65);       /* тень под стеклом */
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 rgba(255,255,255,.04),
+    inset 0 0 24px rgba(255,255,255,.035),
+    0 12px 40px -14px rgba(0,0,0,.65);
 }
 
-/* блестящая кромка: светлая в углах, прозрачная посередине */
 .status::before,.btn::before,.term::before,.chip::before,.card::before,.clink::before{
   content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
   border-radius:inherit;padding:1px;
@@ -41,7 +33,6 @@
   mask-composite:exclude;
 }
 
-/* отсвет, который следует за курсором (координаты ставит glass.js) */
 .status::after,.btn::after,.term::after,.chip::after,.card::after,.clink::after{
   content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
   border-radius:inherit;
@@ -54,7 +45,6 @@
 
 .btn:hover,.chip:hover,.card:hover,.clink:hover{background-color:var(--glass-bg-hover)}
 
-/* главная кнопка — стекло, окрашенное в мятный */
 .btn.primary{
   background:linear-gradient(145deg,rgba(77,208,167,.95),rgba(77,208,167,.6));
   box-shadow:
@@ -63,17 +53,14 @@
     0 10px 30px -10px rgba(77,208,167,.55);
 }
 
-/* мелкий серый текст получает мягкую тень, чтобы не терялся на ярких местах галактики */
 .lede,.about p,.card p,.track p,.chip .v,.clink .lbl,.eyebrow,
 .term-bar .path,.status,footer{
   text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.55);
 }
 
-/* внутренние части терминала тоже полупрозрачные */
 .term-bar{background:rgba(255,255,255,.04);border-bottom-color:var(--glass-border)}
 .chip{background:rgba(255,255,255,.03)}
 
-/* если браузер не умеет размывать фон — делаем панели плотнее, чтобы текст читался */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .status,.btn,.term,.chip,.card,.clink{background:rgba(22,27,34,.92)}
 }

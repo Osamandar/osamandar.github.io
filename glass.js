@@ -1,4 +1,3 @@
-/* Передаёт позицию курсора в стеклянные панели, чтобы отсвет следовал за мышью (см. glass.css). */
 (() => {
   const SELECTOR = '.status,.btn,.term,.chip,.card,.clink';
   document.addEventListener('pointermove', e => {
